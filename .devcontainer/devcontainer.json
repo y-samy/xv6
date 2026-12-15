@@ -1,0 +1,24 @@
+{
+    "name": "xv6",
+    "build": {
+        "dockerfile": "Containerfile"
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:latest": {
+            "configureZshAsDefaultShell": true,
+            "upgradePackages": false
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cpp-devtools",
+                "ms-vscode.cmake-tools",
+                "ms-vscode.makefile-tools",
+                "ms-python.python",
+                "ms-azuretools.vscode-containers"
+            ]
+        }
+    }
+}
