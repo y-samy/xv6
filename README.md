@@ -2,17 +2,14 @@
 
 This repository contains starter code and instructions for xv6 labs.
 
-### Important Note
+## Branches
 
-Don't clone this repo. Use template to make your own private repo to keep your changes on a remote repository.
-
-## Repository branches
-
-| Branch | Contents |
-|--------|----------|
-| main | General instructions |
-| fs | Large-file lab |
-| pgtbl | Page-table lab |
+| Branch | Contents             | Purpose  | Assignees |
+|--------|----------------------|----------|-----------|
+| main   | General instructions | Overview | [Youssef Samy](https://github.com/y-samy) |
+| pgtbl  | Page-table lab       | Assigned | [Youssef Samy](https://github.com/y-samy), [Mohamed Eltahhan](https://github.com/Mohamed-Eltahhan) |
+| fs     | Large-file lab       | Assigned (Bonus) | [Abdelaziz Galal](https://github.com/Abdelaziz-Islam-Galal), [Mina Youssef](https://github.com/minawashere) |
+| cow    | Upstream xv6 branch  | Upstream | |
 
 ## Lab goals
 
@@ -31,15 +28,12 @@ and correctly free allocated blocks when files are deleted or truncated.
 
 ## Workflow
 
-1. Select **Use this template → Create a new repository**.
-2. Choose **Private** and enable **Include all branches**.
-3. Clone that private repo
-4. Switch to the assigned lab branch
-5. Implement and test one change at a time
-6. Commit your work regularly
-7. Run the relevant tests to check your work
-8. Run `usertests -q` before submission to check that existing OS behavior still works.
-9. Run the grader to check your score before submission
+1. Switch to the assigned lab branch
+1. Implement and test one change at a time
+1. Commit your work regularly
+1. Run the relevant tests to check your work
+1. Run `usertests -q` before submission to check that existing OS behavior still works.
+1. Run the grader to check your score before submission
 
 
 ## Setup and dependencies
@@ -86,10 +80,3 @@ make grade
 
 Some tests intentionally fail on the starter because the required
 features have not been implemented yet.
-
-## Policy
-
-- Complete these labs independently
-- Do not use AI tools to generate solution code
-- Do not copy solution code from online resources or other students
-- Keep your solution repository private to prevent others from accessing or copying your work
