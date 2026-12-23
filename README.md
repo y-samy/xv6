@@ -43,11 +43,11 @@ and correctly free allocated blocks when files are deleted or truncated.
 
 You may run the labs in one of three ways:
 - Through the devcontainer provided under each lab's `.devcontainer/` directory. Consult your IDE's help pages for information on how to open devcontainers. This is compatible with any container engine running on any major operating system. No nested virtualization support is needed
-- Through an `ubuntu:26` system or container (eg. under bootc or distrobox) with the `Containerfile` found under the `.devcontainer/` directory for each lab
-- Manually installing the following packages (modified from the lab for compatibility with Ubuntu 26.04) for your matching Ubuntu or Debian system, or installing the equivalent packages for your distribution of choice:
+- Through an `ubuntu:24` system or container (eg. under bootc or distrobox) with the `Containerfile` found under the `.devcontainer/` directory for each lab
+- Manually installing the following packages (modified from the lab for compatibility with Ubuntu 24.04) for your matching Ubuntu or Debian system, or installing the equivalent packages for your distribution of choice:
 
 ```sh
-apt install git python3 python3-pip python3-venv bc build-essential perl gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-system-misc gdb-multiarch qemu-system-riscv
+apt install git python3 python3-pip python3-venv bc build-essential perl gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-system-misc gdb-multiarch
 ```
 
 ## Build and run
