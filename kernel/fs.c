@@ -397,7 +397,8 @@ ireclaim(int dev)
 // The content (data) associated with each inode is stored
 // in blocks on the disk. The first NDIRECT block numbers
 // are listed in ip->addrs[].  The next NINDIRECT blocks are
-// listed in block ip->addrs[NDIRECT].
+// listed in block ip->addrs[NDIRECT]. The next NDOUBLE blocks are
+// listed in block ip->addrs[NDIRECT+1]
 
 // Return the disk block address of the nth block in inode ip.
 // If there is no such block, bmap allocates one.
@@ -408,6 +409,7 @@ bmap(struct inode *ip, uint bn)
   uint addr, *a;
   struct buf *bp;
 
+  // Direct blocks: ip->addrs[0 .. NDIRECT-1]
   if(bn < NDIRECT){
     if((addr = ip->addrs[bn]) == 0){
       addr = balloc(ip->dev);
@@ -419,6 +421,7 @@ bmap(struct inode *ip, uint bn)
   }
   bn -= NDIRECT;
 
+  // Singly-indirect blocks: ip->addrs[NDIRECT] -> 256 data blocks
   if(bn < NINDIRECT){
     // Load indirect block, allocating if necessary.
     if((addr = ip->addrs[NDIRECT]) == 0){
@@ -433,6 +436,61 @@ bmap(struct inode *ip, uint bn)
       addr = balloc(ip->dev);
       if(addr){
         a[bn] = addr;
+        log_write(bp);
+      }
+    }
+    brelse(bp);
+    return addr;
+  }
+  bn -= NINDIRECT;
+
+  // Doubly-indirect blocks:
+  // ip->addrs[NDIRECT+1] -> outer table (256 entries)
+  // each outer table entery -> inner table (256 entries)
+  // each inner table entery -> data block
+  if (bn < NDOUBLE)
+  {
+    // assume 2d matrix of 256x256
+    uint outer_idx = bn / NINDIRECT; // row of the matrix
+    uint inner_idx = bn % NINDIRECT; // column of the matrix
+    // wa ma4in sequenctial, finish forst row then the second ...
+    // aka. fill fist outer entery (filling all its inner enteries) then go to next outer entery ...
+
+    // outer indirect block: Load indirect block, allocating if necessary.
+    if ((addr = ip->addrs[NDIRECT + 1]) == 0)
+    {
+      addr = balloc(ip->dev);
+      if (addr == 0)
+        return 0;
+      ip->addrs[NDIRECT + 1] = addr;
+    }
+    bp = bread(ip->dev, addr);
+    a = (uint *)bp->data;
+
+    // inner indirect block
+    uint inner_addr = a[outer_idx];
+    if (inner_addr == 0)
+    {
+      inner_addr = balloc(ip->dev);
+      if (inner_addr == 0)
+      {
+        brelse(bp);
+        return 0;
+      }
+      a[outer_idx] = inner_addr;
+      log_write(bp);
+    }
+    brelse(bp);
+
+    // data block inside the inner indirect block
+    bp = bread(ip->dev, inner_addr);
+    a = (uint *)bp->data;
+    if ((addr = a[inner_idx]) == 0)
+    {
+      addr = balloc(ip->dev);
+      if (addr != 0)
+      {
+        a[inner_idx] = addr;
         log_write(bp);
       }
     }
